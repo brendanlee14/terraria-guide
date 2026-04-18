@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-terraria-bg text-terraria-text font-body;
+  }
+
+  h1, h2, h3 {
+    @apply font-pixel;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-terraria-surface;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-terraria-border rounded;
+  }
+}

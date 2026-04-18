@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useStreamingChat } from '../../hooks/useStreamingChat'
 import { useChatStore } from '../../store/chatStore'
+import { CHAT_MODEL } from '../../lib/openrouter'
 import MessageBubble from './MessageBubble'
 import ChatInput from './ChatInput'
 
@@ -21,7 +22,7 @@ export default function ChatWindow() {
       <div className="flex items-center justify-between px-4 py-3 border-b border-terraria-border">
         <div>
           <h2 className="font-pixel text-terraria-accent text-xs">Terraria Expert</h2>
-          <p className="text-terraria-muted text-xs mt-0.5">Powered by google/gemini-2.5-pro via OpenRouter</p>
+          <p className="text-terraria-muted text-xs mt-0.5">Powered by {CHAT_MODEL} via OpenRouter</p>
         </div>
         {messages.length > 0 && (
           <button

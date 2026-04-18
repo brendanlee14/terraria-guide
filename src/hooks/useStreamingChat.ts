@@ -44,7 +44,8 @@ export function useStreamingChat() {
       finaliseMessage(assistantMsgId)
     } catch (err) {
       console.error('Chat error:', err)
-      setError(assistantMsgId)
+      const msg = err instanceof Error ? err.message : String(err)
+      setError(assistantMsgId, `Error: ${msg}`)
     } finally {
       setStreaming(false)
     }

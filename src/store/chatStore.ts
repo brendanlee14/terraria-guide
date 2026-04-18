@@ -15,7 +15,7 @@ interface ChatState {
   addMessage: (msg: ChatMessage) => void
   appendToken: (id: string, token: string) => void
   finaliseMessage: (id: string) => void
-  setError: (id: string) => void
+  setError: (id: string, message?: string) => void
   setStreaming: (val: boolean) => void
   clearHistory: () => void
 }
@@ -47,10 +47,10 @@ export const useChatStore = create<ChatState>()(
           ),
         })),
 
-      setError: (id) =>
+      setError: (id, message = 'Something went wrong. Please try again.') =>
         set((state) => ({
           messages: state.messages.map((m) =>
-            m.id === id ? { ...m, isStreaming: false, isError: true, content: 'Something went wrong. Please try again.' } : m
+            m.id === id ? { ...m, isStreaming: false, isError: true, content: message } : m
           ),
         })),
 

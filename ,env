@@ -2,4 +2,4 @@
 # Get a free key at https://openrouter.ai/keys
 # Note: this key is bundled into the client-side build and will be visible in the source.
 # Set spending limits on your OpenRouter key to protect against misuse.
-VITE_OPENROUTER_API_KEY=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
+VITE_OPENROUTER_API_KEY=

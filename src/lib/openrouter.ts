@@ -11,10 +11,10 @@ export const openrouterClient = new OpenAI({
 })
 
 // Free model — no credits needed
-export const CHAT_MODEL = 'meta-llama/llama-3.3-70b-instruct:free'
-// Other free options:
-// export const CHAT_MODEL = 'deepseek/deepseek-r1:free'
-// export const CHAT_MODEL = 'google/gemma-3-27b-it:free'
-// Paid upgrade options:
+export const CHAT_MODEL = 'google/gemma-3-27b-it:free'
+// Other free options if this one is rate-limited:
+// export const CHAT_MODEL = 'deepseek/deepseek-chat:free'
+// export const CHAT_MODEL = 'meta-llama/llama-3.3-70b-instruct:free'
+// Paid options (cheap — fractions of a cent per message, much more reliable):
+// export const CHAT_MODEL = 'google/gemini-2.0-flash-001'
 // export const CHAT_MODEL = 'google/gemini-2.5-pro'
-// export const CHAT_MODEL = 'anthropic/claude-opus-4'

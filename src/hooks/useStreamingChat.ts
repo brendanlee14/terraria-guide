@@ -27,16 +27,32 @@ export function useStreamingChat() {
         .filter((m) => !m.isStreaming && !m.isError && m.id !== assistantMsgId)
         .map((m) => ({ role: m.role as 'user' | 'assistant', content: m.content }))
 
-      const stream = await openrouterClient.chat.completions.create({
+      const payload = {
         model: CHAT_MODEL,
-        stream: true,
+        stream: true as const,
         messages: [
-          { role: 'system', content: SYSTEM_PROMPT },
+          { role: 'system' as const, content: SYSTEM_PROMPT },
           ...history,
         ],
-      })
+      }
 
-      for await (const chunk of stream) {
+      // Retry up to 2 times on 429 rate-limit errors
+      let stream
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          stream = await openrouterClient.chat.completions.create(payload)
+          break
+        } catch (err) {
+          const is429 = err instanceof Error && err.message.includes('429')
+          if (is429 && attempt < 2) {
+            await new Promise((r) => setTimeout(r, 2000 * (attempt + 1)))
+            continue
+          }
+          throw err
+        }
+      }
+
+      for await (const chunk of stream!) {
         const delta = chunk.choices[0]?.delta?.content ?? ''
         if (delta) appendToken(assistantMsgId, delta)
       }
@@ -45,7 +61,10 @@ export function useStreamingChat() {
     } catch (err) {
       console.error('Chat error:', err)
       const msg = err instanceof Error ? err.message : String(err)
-      setError(assistantMsgId, `Error: ${msg}`)
+      const friendly = msg.includes('429')
+        ? 'The free model is busy right now — wait a moment and try again.'
+        : `Error: ${msg}`
+      setError(assistantMsgId, friendly)
     } finally {
       setStreaming(false)
     }

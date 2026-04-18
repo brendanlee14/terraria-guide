@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
 export default defineConfig({
+  base: '/terraria-guide/',
   plugins: [
     react(),
     VitePWA({
@@ -16,8 +17,8 @@ export default defineConfig({
         background_color: '#0d0d1a',
         display: 'standalone',
         orientation: 'any',
-        start_url: '/',
-        scope: '/',
+        start_url: '/terraria-guide/',
+        scope: '/terraria-guide/',
         categories: ['games', 'reference'],
         icons: [
           { src: 'icons/icon-192x192.png', sizes: '192x192', type: 'image/png' },
